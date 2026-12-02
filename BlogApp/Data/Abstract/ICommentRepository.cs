@@ -1,5 +1,9 @@
 using BlogApp.Entity;
 
+//Interface kodlarımız abstract klasöründe bulunuyor. 
+// Interface ile repository arasındaki bağı kuruyoruz. 
+
+
 namespace BlogApp.Data.Abstract
 {
     public interface ICommentRepository

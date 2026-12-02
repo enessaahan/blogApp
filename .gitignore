@@ -1,4 +1,22 @@
-**/.DS_Store
-**/wwwroot/lib/*
-**/obj/*
-**/bin/*
+# Build çıktıları
+**/bin/
+**/obj/
+*.user
+*.suo
+
+# IDE / editör
+.vs/
+.vscode/
+.idea/
+
+# İşletim sistemi dosyaları
+.DS_Store
+Thumbs.db
+
+# Client-side kütüphaneler (libman restore ile geri yüklenir)
+**/wwwroot/lib/
+
+# SQLite veritabanı (uygulama ilk çalıştığında migration'lardan oluşturulur)
+*.db
+*.db-shm
+*.db-wal

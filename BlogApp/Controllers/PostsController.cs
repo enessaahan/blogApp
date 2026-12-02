@@ -22,10 +22,12 @@ namespace BlogApp.Controllers
         }
         public async Task<IActionResult> Index(string tag)
         {
+            //ıqueryable sayesinde veritabanından çektiğimiz verileri filtreleyebiliyoruz.
             var posts = _postRepository.Posts.Where(i => i.IsActive);
 
             if(!string.IsNullOrEmpty(tag))
             {
+                //burda şart koşarak veri çekiyoruz. postun tagları arasında urlsi tag ile eşleşen varsa onu getir diyoruz. 
                 posts = posts.Where(x => x.Tags.Any(t => t.Url == tag));
             }
 
@@ -36,6 +38,8 @@ namespace BlogApp.Controllers
         {
             return View(await _postRepository
                         .Posts
+                        //ınclude ile postun userını,tagını gibi onunla ilişkili verileri de alabiliyoruz.
+                        //ThenInclude ile ıncludeın ıncluedını alabiliyoruz.
                         .Include(x => x.User)
                         .Include(x => x.Tags)
                         .Include(x => x.Comments)

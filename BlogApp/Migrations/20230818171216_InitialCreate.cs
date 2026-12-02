@@ -8,6 +8,8 @@ namespace BlogApp.Migrations
     /// <inheritdoc />
     public partial class InitialCreate : Migration
     {
+        //entity dosyalarında sınıf oluşturup tabloları oluşturduk sonra burda oluturulan
+        //tabloların emrini verdik.
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {

@@ -1,4 +1,6 @@
 namespace BlogApp.Entity;
+//Tablo olucak ama tablonun içini dolduracak proplarda lazım.
+//Bu yüzden entiylerde tablo içi oluşturulur. Blogda tablo oluşturulur.
 public class Comment
 {
     public int CommentId { get; set; }

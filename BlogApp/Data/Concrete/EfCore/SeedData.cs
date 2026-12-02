@@ -7,15 +7,18 @@ namespace BlogApp.Data.Concrete.EfCore
     {
         public static void TestVerileriniDoldur(IApplicationBuilder app)
         {
+            //seeddata dosyası ile veritabanına test verilerini ekliyoruz.
             var context = app.ApplicationServices.CreateScope().ServiceProvider.GetService<BlogContext>();
 
             if(context != null)
             {
+                //aşağıdaki kod eğer bekleyeyn iş emri varsa kendin uygula update komutunu bekleme demek.
                 if(context.Database.GetPendingMigrations().Any())
                 {
                     context.Database.Migrate();
                 }
 
+                //veritabanında tag yoksa tag ekle diyoruz.
                 if(!context.Tags.Any())
                 {
                     context.Tags.AddRange(
@@ -28,12 +31,14 @@ namespace BlogApp.Data.Concrete.EfCore
                     context.SaveChanges();
                 }
 
+                //veritabanında user yoksa user ekle diyoruz.
                 if(!context.Users.Any())
                 {
                     context.Users.AddRange(
                         new User { UserName = "sadikturan", Name = "Sadık Turan", Email = "info@sadikturan.com", Password="123456", Image = "p1.jpg"},
                         new User { UserName = "cinarturan", Name = "Çınar Turan", Email = "info@cinarturan.com", Password="123456", Image = "p2.jpg"}
                     );
+                    //veritabanına ekleme yaptıktan sonra kaydetmeyi unutma.
                     context.SaveChanges();
                 }
 

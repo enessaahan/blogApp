@@ -35,9 +35,12 @@ namespace BlogApp.Data.Concrete
                 _context.SaveChanges();
             }
         }
-
+        //etiketleri işaretleyip, kaldırabildiği kod parçacığı.
         public void EditPost(Post post, int[] tagIds)
         {
+            //firstordefault ile postid eşleşen postu buluyoruz. 
+            //eğer bulamazsak null döner. 
+            // include ile postun etiketlerini de çekiyoruz. 
            var entity = _context.Posts.Include(i=>i.Tags).FirstOrDefault(i => i.PostId == post.PostId);
 
             if(entity != null)

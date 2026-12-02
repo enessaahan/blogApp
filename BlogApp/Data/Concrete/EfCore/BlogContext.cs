@@ -3,8 +3,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BlogApp.Data.Concrete.EfCore
 {
+    //Dbcontext veritabanıyla olan bağlantıyı yönetir.
+    //Sorguları sqle çevirir.
+    //Yaptığımız değişiklikleri kaydeder.
     public class BlogContext:DbContext
-    {
+    {   
+        //Sqlin nereye yazılacağı vs. hakkında bilgi verir.
         public BlogContext(DbContextOptions<BlogContext> options): base(options) 
         {
 
